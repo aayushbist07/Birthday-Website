@@ -1,0 +1,515 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+
+    font-family: Georgia, serif;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #ffc2d8,
+        #ffb3c6
+    );
+}
+
+.container {
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* WELCOME SCREEN */
+
+.flower {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+h1 {
+    font-size: 45px;
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 27px;
+    color: #a4135c;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #8c315c;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-button {
+    background: #d63384;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+.main-button:hover {
+    transform: scale(1.06);
+}
+
+
+/* PASSCODE */
+
+#keypadSection {
+    margin-top: 25px;
+    animation: appear 0.5s ease;
+}
+
+.lock-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+#keypadSection h3 {
+    color: #a4135c;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+#keypadSection p {
+    font-size: 14px;
+}
+
+.password-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px;
+}
+
+.password-dots span {
+    width: 42px;
+    height: 45px;
+    background: #d63384;
+    border-radius: 5px;
+    color: white;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 55px);
+    justify-content: center;
+    gap: 12px;
+}
+
+.keypad button {
+    height: 48px;
+    width: 48px;
+    border-radius: 50%;
+    background: #fff8fb;
+    color: #a4135c;
+    font-size: 21px;
+    box-shadow: 0 3px 6px #0002;
+}
+
+.keypad .empty-key {
+    visibility: hidden;
+}
+
+#errorMessage {
+    margin-top: 15px;
+    color: #c02668;
+    min-height: 20px;
+}
+
+
+/* BIRTHDAY IMAGE */
+
+.birthday-image {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.birthday-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.image-button {
+    position: absolute;
+    width: 21%;
+    height: 9%;
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+}
+
+.image-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: none;
+}
+
+.yes-overlay {
+    left: 29%;
+    top: 77%;
+}
+
+.no-overlay {
+    left: 53%;
+    top: 77%;
+}
+
+#answerMessage {
+    font-size: 19px;
+    color: #a4135c;
+    font-family: cursive;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+
+/* BALLOON SCREEN */
+
+#balloonScreen {
+    max-width: 850px;
+    margin: 0 auto;
+    animation: appear 0.7s ease;
+}
+
+.balloon-heading {
+    margin-bottom: 35px;
+}
+
+.balloon-heading h1 {
+    font-size: 39px;
+    color: #c02668;
+    font-family: cursive;
+}
+
+.balloon-heading p {
+    margin-top: 10px;
+}
+
+.small-decoration {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* BALLOON LAYOUT */
+
+.balloon-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 45px auto 25px;
+}
+
+.balloon-item {
+    width: 130px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.balloon {
+    width: 105px;
+    height: 125px;
+    border-radius: 50% 50% 45% 45%;
+    font-size: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: balloonFloat 2s ease-in-out infinite;
+    box-shadow: inset -8px -8px 15px #0001;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 50px;
+    background: #aa7990;
+    top: 120px;
+    left: 50%;
+}
+
+.balloon:hover {
+    transform: scale(1.1);
+}
+
+.pink {
+    background: #ff9bc4;
+    animation-delay: 0s;
+}
+
+.purple {
+    background: #c4a0f5;
+    animation-delay: 0.3s;
+}
+
+.blue {
+    background: #91d3f7;
+    animation-delay: 0.6s;
+}
+
+.yellow {
+    background: #ffda83;
+    animation-delay: 0.9s;
+}
+
+
+/* POPPED BALLOON */
+
+.balloon.popped {
+    animation: pop 0.35s forwards;
+    pointer-events: none;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* WORD REVEAL */
+
+.revealed-word {
+    margin-top: 12px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #c02668;
+    font-family: cursive;
+    opacity: 0;
+}
+
+.revealed-word.show {
+    animation: wordAppear 0.7s forwards;
+}
+
+@keyframes wordAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.balloon-counter {
+    color: #a4135c;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+
+/* FINAL MESSAGE */
+
+#finalMessage {
+    margin: 35px auto 10px;
+    animation: appear 1s ease;
+}
+
+.special-heading {
+    color: #d63384;
+    font-size: 48px;
+    font-weight: bold;
+    font-family: cursive;
+    margin: 25px 0;
+    animation: specialGlow 2s infinite alternate;
+}
+
+.special-subtitle {
+    font-size: 20px;
+    color: #a4135c;
+    font-family: cursive;
+}
+
+.celebration-emojis {
+    font-size: 30px;
+    margin: 20px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes specialGlow {
+    from {
+        text-shadow: 0 0 5px #ffb3d1;
+        transform: scale(1);
+    }
+
+    to {
+        text-shadow: 0 0 20px #ed69a5;
+        transform: scale(1.04);
+    }
+}
+
+
+/* FLOATING ROSES AND HEARTS */
+
+.rose,
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: decorationRise 8s linear forwards;
+}
+
+.rose {
+    font-size: 24px;
+}
+
+.heart {
+    font-size: 22px;
+}
+
+@keyframes decorationRise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes balloonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .birthday-image {
+        max-width: 100%;
+    }
+
+    .balloon-heading h1 {
+        font-size: 30px;
+    }
+
+    .balloon-area {
+        gap: 15px;
+    }
+
+    .balloon-item {
+        width: 125px;
+    }
+
+    .balloon {
+        width: 90px;
+        height: 110px;
+        font-size: 55px;
+    }
+
+    .balloon::after {
+        top: 105px;
+    }
+
+    .special-heading {
+        font-size: 34px;
+    }
+
+    .celebration-emojis {
+        font-size: 24px;
+    }
+}
