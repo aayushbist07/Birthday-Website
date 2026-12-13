@@ -1,250 +1,155 @@
 
-let password = "";
-
-const correctPassword = "2063";
-
-let poppedCount = 0;
-
-let celebrationStarted = false;
-
-const words = ["YOU", "ARE", "SO", "SPECIAL"];
-
-
-// SHOW KEYPAD
-
-function showKeypad() {
-
-    document.getElementById("keypadSection")
-        .classList.remove("hidden");
-
-}
-
-
-// ENTER PASSCODE
-
-function enterDigit(digit) {
-
-    if (password.length >= 4) return;
-
-    password += digit;
-
-    updateDots();
-
-    if (password.length === 4) {
-        setTimeout(checkPassword, 300);
-    }
-
-}
-
-
-// UPDATE PASSWORD BOXES
-
-function updateDots() {
-
-    const boxes = document.querySelectorAll(
-        "#passwordDots span"
-    );
-
-    boxes.forEach((box, index) => {
-
-        box.innerText = password[index] ? "●" : "";
-
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
     });
 
+    document.getElementById(screenId).classList.add("active");
 }
 
-
-// DELETE DIGIT
-
-function deleteDigit() {
-
-    password = password.slice(0, -1);
-
-    document.getElementById("errorMessage")
-        .innerText = "";
-
-    updateDots();
-
+function showPasscode() {
+    showScreen("passcodeScreen");
 }
 
+/* Passcode Keypad */
 
-// CHECK PASSCODE
+let enteredCode = "";
+const correctCode = "2063";
 
-function checkPassword() {
-
-    if (password === correctPassword) {
-
-        document.getElementById("welcomeScreen")
-            .classList.add("hidden");
-
-        document.getElementById("birthdayScreen")
-            .classList.remove("hidden");
-
-    } else {
-
-        document.getElementById("errorMessage")
-            .innerText = "Oops! Try again ❤️";
-
-        password = "";
-
-        updateDots();
-
-    }
-
-}
-
-
-// YES BUTTON
-
-function sayYes() {
-
-    document.getElementById("birthdayScreen")
-        .classList.add("hidden");
-
-    document.getElementById("balloonScreen")
-        .classList.remove("hidden");
-
-    window.scrollTo(0, 0);
-
-}
-
-
-// NO BUTTON
-
-function sayNo() {
-
-    document.getElementById("answerMessage")
-        .innerText =
-        "Hehe, you're not allowed to say no! 😂❤️";
-
-}
-
-
-// POP BALLOONS
-
-function popBalloon(index) {
-
-    const balloons = document.querySelectorAll(".balloon");
-
-    const balloon = balloons[index];
-
-    // Prevent popping the same balloon twice
-
-    if (balloon.classList.contains("popped")) {
+function enterDigit(digit) {
+    if (enteredCode.length >= 4) {
         return;
     }
 
-    // Pop the balloon
+    enteredCode += digit;
+    updatePasscodeDots();
 
-    balloon.classList.add("popped");
+    if (enteredCode.length === 4) {
+        setTimeout(() => {
+            if (enteredCode === correctCode) {
+                enteredCode = "";
+                updatePasscodeDots();
+                document.getElementById("passcodeMessage").textContent = "";
+                showScreen("birthdayScreen");
+            } else {
+                document.getElementById("passcodeMessage").textContent =
+                    "Wrong passcode! Try again 💗";
 
-    // Reveal its word
+                setTimeout(() => {
+                    enteredCode = "";
+                    updatePasscodeDots();
+                    document.getElementById("passcodeMessage").textContent = "";
+                }, 900);
+            }
+        }, 250);
+    }
+}
 
-    const word = document.getElementById("word" + index);
+function deleteDigit() {
+    enteredCode = enteredCode.slice(0, -1);
+    updatePasscodeDots();
+}
 
-    word.innerText = words[index];
+function updatePasscodeDots() {
+    for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById("dot" + i);
 
-    word.classList.add("show");
+        if (dot) {
+            dot.textContent = i <= enteredCode.length ? "●" : "○";
+        }
+    }
+}
 
-    // Update counter
+/* Birthday Picture Screen */
 
-    poppedCount++;
+function sayYes() {
+    showScreen("balloonScreen");
+}
 
-    document.getElementById("balloonCounter")
-        .innerText =
-        "Balloons popped: " + poppedCount + " / 4";
+function sayNo() {
+    document.getElementById("noMessage").textContent =
+        "No is not an option! Try again 😂💗";
+}
 
+/* Balloon Screen */
 
-    // When all balloons are popped
+const balloonWords = ["YOU", "ARE", "SO", "SPECIAL"];
+let poppedCount = 0;
 
-    if (poppedCount === 4) {
+function popBalloon(number) {
+    const balloon = document.getElementById("balloon" + number);
+    const word = document.getElementById("word" + number);
 
-        setTimeout(showFinalMessage, 900);
-
+    if (balloon.classList.contains("popped") ||
+        balloon.classList.contains("popping")) {
+        return;
     }
 
+    // Play popping animation first
+    balloon.classList.add("popping");
+
+    setTimeout(() => {
+        balloon.classList.remove("popping");
+        balloon.classList.add("popped");
+
+        word.textContent = balloonWords[number];
+
+        poppedCount++;
+
+        if (poppedCount === 4) {
+            document.getElementById("finalMessage").style.display = "block";
+        }
+    }, 350);
 }
 
+/* Cake Screen */
 
-// SHOW FINAL MESSAGE
+function showCakeScreen() {
+    showScreen("cakeScreen");
+}
 
-function showFinalMessage() {
+let candlesBlown = false;
 
-    document.getElementById("finalMessage")
-        .classList.remove("hidden");
-
-    document.getElementById("balloonCounter")
-        .innerText = "You popped all the balloons! 💗";
-
-    if (!celebrationStarted) {
-
-        celebrationStarted = true;
-
-        // Start extra floating decorations
-
-        setInterval(createRose, 500);
-
-        setInterval(createHeart, 400);
-
+function blowCandles() {
+    if (candlesBlown) {
+        return;
     }
 
+    candlesBlown = true;
+
+    // Hide candle flames
+    document.getElementById("flameCover2").style.display = "block";
+    document.getElementById("flameCover0").style.display = "block";
+
+    // Show smoke
+    document.getElementById("smoke2").style.display = "block";
+    document.getElementById("smoke0").style.display = "block";
+
+    // Display birthday wish
+    setTimeout(() => {
+        document.getElementById("wishMessage").style.display = "block";
+    }, 1200);
 }
+/* Floating roses and hearts on every screen */
 
+function createFloatingDecoration() {
+    const decorations = ["🌹", "💗", "💕", "❤️", "🌹", "💖"];
 
-// CREATE FLOATING ROSES
+    const item = document.createElement("div");
+    item.className = "floating-decoration";
 
-function createRose() {
+    item.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
 
-    const rose = document.createElement("div");
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (20 + Math.random() * 25) + "px";
+    item.style.animationDuration = (6 + Math.random() * 4) + "s";
 
-    rose.classList.add("rose");
-
-    const roses = ["🌹", "🌸", "🌷"];
-
-    rose.innerText =
-        roses[Math.floor(Math.random() * roses.length)];
-
-    rose.style.left = Math.random() * 100 + "vw";
-
-    rose.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(rose);
+    document.body.appendChild(item);
 
     setTimeout(() => {
-        rose.remove();
+        item.remove();
     }, 10000);
-
 }
 
-
-// CREATE FLOATING HEARTS
-
-function createHeart() {
-
-    const heart = document.createElement("div");
-
-    heart.classList.add("heart");
-
-    const hearts = ["💗", "💕", "💖", "❤️", "💓"];
-
-    heart.innerText =
-        hearts[Math.floor(Math.random() * hearts.length)];
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 10000);
-
-}
-
-
-// ORIGINAL FLOATING ROSES
-
-setInterval(createRose, 700);
+setInterval(createFloatingDecoration, 550);
