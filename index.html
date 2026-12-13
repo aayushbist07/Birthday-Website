@@ -1,55 +1,41 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Happy Birthday ❤️</title>
-
+    <title>Happy Birthday Nirmita!</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="floating-roses"></div>
+    <!-- Welcome Screen -->
+    <section id="welcomeScreen" class="screen active">
+        <div class="welcome-content">
+            <div class="floating-flower">🌹</div>
+            <h1>Happy Birthday</h1>
+            <h2>To The Most Gorgeous Woman</h2>
+            <p>A little surprise is waiting for you...</p>
+            <button class="main-button" onclick="showPasscode()">
+                Open Your Surprise 💌
+            </button>
+        </div>
+    </section>
 
-    <!-- SCREEN 1: WELCOME -->
-
-    <div class="container" id="welcomeScreen">
-
-        <div class="flower">🌷</div>
-
-        <h1>Happy Birthday</h1>
-
-        <h2>To The Most Gorgeous Woman</h2>
-
-        <p>A little surprise has been waiting just for you ❤️</p>
-
-        <button class="main-button" onclick="showKeypad()">
-            Open Your Surprise 💌
-        </button>
-
-        <!-- PASSCODE -->
-
-        <div id="keypadSection" class="hidden">
-
+    <!-- Original Passcode Screen -->
+    <section id="passcodeScreen" class="screen">
+        <div class="passcode-box">
             <div class="lock-icon">🔐</div>
+            <h1>ENTER PASSCODE</h1>
 
-            <h3>ENTER PASSCODE</h3>
-
-            <p>Something special is waiting for you</p>
-
-            <div class="password-dots" id="passwordDots">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="passcode-dots">
+                <span id="dot1">○</span>
+                <span id="dot2">○</span>
+                <span id="dot3">○</span>
+                <span id="dot4">○</span>
             </div>
 
             <div class="keypad">
-
                 <button onclick="enterDigit('1')">1</button>
                 <button onclick="enterDigit('2')">2</button>
                 <button onclick="enterDigit('3')">3</button>
@@ -65,144 +51,84 @@
                 <button class="empty-key" disabled></button>
                 <button onclick="enterDigit('0')">0</button>
                 <button onclick="deleteDigit()">⌫</button>
-
             </div>
 
-            <p id="errorMessage"></p>
+            <p id="passcodeMessage"></p>
+        </div>
+    </section>
 
+    <!-- Birthday Picture Screen -->
+    <section id="birthdayScreen" class="screen">
+        <div class="birthday-image-container">
+            <img src="birthday-screen.png" alt="Birthday surprise">
+
+            <button class="image-overlay yes-overlay"
+                onclick="sayYes()" aria-label="Yes"></button>
+
+            <button class="image-overlay no-overlay"
+                onclick="sayNo()" aria-label="No"></button>
+        </div>
+        <p id="noMessage"></p>
+    </section>
+
+    <!-- Balloon Screen -->
+    <section id="balloonScreen" class="screen">
+        <h1>Pop All Four Balloons! 🎈</h1>
+        <p>Let's reveal something special...</p>
+
+        <div class="balloon-container">
+            <div class="balloon-item">
+                <button class="balloon balloon-one" onclick="popBalloon(0)" id="balloon0">🎈</button>
+                <span class="balloon-word" id="word0"></span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon balloon-two" onclick="popBalloon(1)" id="balloon1">🎈</button>
+                <span class="balloon-word" id="word1"></span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon balloon-three" onclick="popBalloon(2)" id="balloon2">🎈</button>
+                <span class="balloon-word" id="word2"></span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon balloon-four" onclick="popBalloon(3)" id="balloon3">🎈</button>
+                <span class="balloon-word" id="word3"></span>
+            </div>
         </div>
 
-    </div>
-
-
-    <!-- SCREEN 2: BIRTHDAY ILLUSTRATION -->
-
-    <div class="container hidden" id="birthdayScreen">
-
-        <div class="birthday-image">
-
-            <img src="birthday-screen.png" alt="Birthday celebration">
-
-            <button
-                class="image-button yes-overlay"
-                onclick="sayYes()"
-                aria-label="Yes">
+        <div id="finalMessage" class="final-message">
+            <h2>YOU ARE SO SPECIAL! 💗</h2>
+            <p>Never forget how amazing you are.</p>
+            <button class="main-button" onclick="showCakeScreen()">
+                One More Surprise 💌
             </button>
-
-            <button
-                class="image-button no-overlay"
-                onclick="sayNo()"
-                aria-label="No">
-            </button>
-
         </div>
+    </section>
 
-        <p id="answerMessage"></p>
+    <!-- New Cake Screen -->
+    <section id="cakeScreen" class="screen cake-screen">
+        <div class="cake-image-container">
+            <img src="cake-screen.png" alt="Birthday cake with lily flowers">
 
-    </div>
+            <div id="flameCover2" class="flame-cover"></div>
+            <div id="flameCover0" class="flame-cover"></div>
 
+            <div id="smoke2" class="smoke">〰</div>
+            <div id="smoke0" class="smoke">〰</div>
 
-    <!-- SCREEN 3: BALLOON SURPRISE -->
+            <button class="cake-button-overlay"
+                onclick="blowCandles()"
+                aria-label="Blow the candles"></button>
 
-    <div class="container hidden" id="balloonScreen">
-
-        <div class="balloon-heading">
-
-            <div class="small-decoration">🌸 💗 🌸</div>
-
-            <h1>Pop All Four Balloons!</h1>
-
-            <p>Each balloon has a little message for you ❤️</p>
-
+            <div id="wishMessage" class="wish-message">
+                <h2>Happy 20th Birthday! 💗</h2>
+                <p>May all your wishes come true, Nirmita Babyy! 🌸</p>
+            </div>
         </div>
-
-
-        <!-- BALLOONS -->
-
-        <div class="balloon-area">
-
-            <div class="balloon-item">
-
-                <button class="balloon pink"
-                    onclick="popBalloon(0)">
-                    🎈
-                </button>
-
-                <div class="revealed-word" id="word0"></div>
-
-            </div>
-
-
-            <div class="balloon-item">
-
-                <button class="balloon purple"
-                    onclick="popBalloon(1)">
-                    🎈
-                </button>
-
-                <div class="revealed-word" id="word1"></div>
-
-            </div>
-
-
-            <div class="balloon-item">
-
-                <button class="balloon blue"
-                    onclick="popBalloon(2)">
-                    🎈
-                </button>
-
-                <div class="revealed-word" id="word2"></div>
-
-            </div>
-
-
-            <div class="balloon-item">
-
-                <button class="balloon yellow"
-                    onclick="popBalloon(3)">
-                    🎈
-                </button>
-
-                <div class="revealed-word" id="word3"></div>
-
-            </div>
-
-        </div>
-
-
-        <p class="balloon-counter" id="balloonCounter">
-            Balloons popped: 0 / 4
-        </p>
-
-
-        <!-- FINAL MESSAGE -->
-
-        <div id="finalMessage" class="hidden">
-
-            <div class="celebration-emojis">
-                🌹 💗 🌸 💕 🌷
-            </div>
-
-            <h1 class="special-heading">
-                YOU ARE SO SPECIAL!
-            </h1>
-
-            <p class="special-subtitle">
-                Never forget how amazing you are. ❤️
-            </p>
-
-            <div class="celebration-emojis">
-                💖 🌹 🦋 🌸 💗 🌹
-            </div>
-
-        </div>
-
-    </div>
-
+    </section>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
