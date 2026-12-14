@@ -590,3 +590,336 @@ body {
         opacity: 0;
     }
 }
+/* Lily Bouquet Screen */
+
+.lily-screen {
+    background: linear-gradient(135deg, #fff4f5, #fce4ec, #fff8f0);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.lily-screen.active {
+    display: flex;
+}
+
+.lily-screen h1 {
+    color: #a8325b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.lily-bouquet-container img {
+    width: min(85vw, 380px);
+    border-radius: 15px;
+    animation: bouquetAppear 1.5s ease;
+}
+
+@keyframes bouquetAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.75) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+/* Sweet Memories Screen */
+
+.memories-screen {
+    background: linear-gradient(135deg, #fff8f5, #fce4ec, #fff0f5);
+    padding: 30px 15px;
+    overflow: hidden;
+}
+
+.memories-screen h1 {
+    color: #bd426c;
+    font-size: 2.5rem;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.memories-subtitle {
+    color: #a35b75;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.polaroid-container {
+    width: min(85vw, 380px);
+    perspective: 1000px;
+}
+
+.polaroid-card {
+    background: #fff;
+    padding: 14px 14px 25px;
+    border-radius: 5px;
+    box-shadow: 0 12px 30px #9b386035;
+    transform: rotate(-3deg);
+    transition: transform 0.4s ease;
+}
+
+.polaroid-card img {
+    display: block;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+.polaroid-card h2 {
+    color: #b64d75;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.memory-navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+    color: #a8325b;
+}
+
+.memory-navigation button {
+    border: none;
+    background: #e879a0;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.memory-dots {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.memory-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #eab3c6;
+}
+
+.memory-dot.active {
+    background: #c73570;
+    transform: scale(1.3);
+}
+
+@media (max-width: 600px) {
+    .memories-screen h1 {
+        font-size: 2rem;
+    }
+
+    .polaroid-card img {
+        height: 330px;
+    }
+}
+/* Message From My Heart Screen */
+.heart-message-screen {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec, #fff8f0);
+    padding: 35px 15px;
+    min-height: 100vh;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+.heart-message-screen h1 {
+    color: #a8325b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.heart-subtitle {
+    color: #a35b75;
+    font-style: italic;
+    margin-bottom: 55px;
+}
+
+/* Envelope */
+.envelope-container {
+    width: min(85vw, 340px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    max-width: 85vw;
+    background: #f4a6bd;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(160, 60, 100, 0.2);
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-6px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e98ba9;
+    border-radius: 5px;
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 90%;
+    height: 85%;
+    background: #fffaf0;
+    left: 5%;
+    top: 5%;
+    border-radius: 4px;
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    top: 0;
+    left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #f8bfd0;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f2a0b9;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+.envelope-instruction {
+    color: #a8325b;
+    margin-top: 28px;
+    font-style: italic;
+    animation: gentlePulse 2s infinite;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* Envelope Opening */
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.opened .envelope-heart {
+    opacity: 0;
+}
+
+/* Love Letter */
+.love-letter {
+    display: none;
+    width: min(92vw, 650px);
+    background: #fffdf7;
+    padding: 35px 30px;
+    margin: 40px auto 30px;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(150, 70, 100, 0.18);
+    text-align: left;
+    border: 1px solid #f5d6df;
+    animation: letterAppear 1s ease;
+}
+
+.love-letter.show {
+    display: block;
+}
+
+.love-letter h2 {
+    color: #b43d68;
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    margin-bottom: 25px;
+}
+
+.love-letter p {
+    color: #654653;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.love-letter h3 {
+    color: #b43d68;
+    font-family: Georgia, serif;
+    margin-top: 30px;
+}
+
+.love-letter .letter-ending {
+    color: #b43d68;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .heart-message-screen h1 {
+        font-size: 1.9rem;
+    }
+
+    .love-letter {
+        padding: 25px 20px;
+    }
+
+    .love-letter p {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .envelope-flap {
+        border-left-width: 42.5vw;
+        border-right-width: 42.5vw;
+        border-top-width: 105px;
+    }
+}
