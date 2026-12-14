@@ -22,6 +22,7 @@
         </div>
     </section>
 
+
     <!-- Original Passcode Screen -->
     <section id="passcodeScreen" class="screen">
         <div class="passcode-box">
@@ -57,6 +58,7 @@
         </div>
     </section>
 
+
     <!-- Birthday Picture Screen -->
     <section id="birthdayScreen" class="screen">
         <div class="birthday-image-container">
@@ -68,8 +70,10 @@
             <button class="image-overlay no-overlay"
                 onclick="sayNo()" aria-label="No"></button>
         </div>
+
         <p id="noMessage"></p>
     </section>
+
 
     <!-- Balloon Screen -->
     <section id="balloonScreen" class="screen">
@@ -77,37 +81,45 @@
         <p>Let's reveal something special...</p>
 
         <div class="balloon-container">
+
             <div class="balloon-item">
-                <button class="balloon balloon-one" onclick="popBalloon(0)" id="balloon0">🎈</button>
+                <button class="balloon balloon-one"
+                    onclick="popBalloon(0)" id="balloon0">🎈</button>
                 <span class="balloon-word" id="word0"></span>
             </div>
 
             <div class="balloon-item">
-                <button class="balloon balloon-two" onclick="popBalloon(1)" id="balloon1">🎈</button>
+                <button class="balloon balloon-two"
+                    onclick="popBalloon(1)" id="balloon1">🎈</button>
                 <span class="balloon-word" id="word1"></span>
             </div>
 
             <div class="balloon-item">
-                <button class="balloon balloon-three" onclick="popBalloon(2)" id="balloon2">🎈</button>
+                <button class="balloon balloon-three"
+                    onclick="popBalloon(2)" id="balloon2">🎈</button>
                 <span class="balloon-word" id="word2"></span>
             </div>
 
             <div class="balloon-item">
-                <button class="balloon balloon-four" onclick="popBalloon(3)" id="balloon3">🎈</button>
+                <button class="balloon balloon-four"
+                    onclick="popBalloon(3)" id="balloon3">🎈</button>
                 <span class="balloon-word" id="word3"></span>
             </div>
+
         </div>
 
         <div id="finalMessage" class="final-message">
             <h2>YOU ARE SO SPECIAL! 💗</h2>
             <p>Never forget how amazing you are.</p>
+
             <button class="main-button" onclick="showCakeScreen()">
                 One More Surprise 💌
             </button>
         </div>
     </section>
 
-    <!-- New Cake Screen -->
+
+    <!-- Cake Screen -->
     <section id="cakeScreen" class="screen cake-screen">
         <div class="cake-image-container">
             <img src="cake-screen.png" alt="Birthday cake with lily flowers">
@@ -129,6 +141,151 @@
         </div>
     </section>
 
+
+    <!-- Lily Bouquet Screen -->
+    <section id="lilyBouquetScreen" class="screen lily-screen">
+
+        <h1>Your Lily Bouquet 🌷</h1>
+
+        <div class="lily-bouquet-container">
+            <img src="lily-bouquet.png" alt="Beautiful Lily Bouquet">
+        </div>
+
+        <button class="main-button" onclick="showMemoriesScreen()">
+            See Our Sweet Moments 💗
+        </button>
+
+    </section>
+
+
+    <!-- Sweet Memories Screen -->
+    <section id="memoriesScreen" class="screen memories-screen">
+
+        <h1>Some Sweet Moments 💗</h1>
+        <p class="memories-subtitle">(Swipe the cards)</p>
+
+        <div class="polaroid-container">
+            <div class="polaroid-card" id="polaroidCard">
+                <img id="memoryImage" src="photo1.jpg" alt="Sweet memory">
+                <h2 id="memoryCaption">You're my favourite person 💗</h2>
+            </div>
+        </div>
+
+        <div class="memory-navigation">
+            <button onclick="previousMemory()">❮</button>
+            <span id="memoryCounter">1 / 10</span>
+            <button onclick="nextMemory()">❯</button>
+        </div>
+
+        <div class="memory-dots" id="memoryDots"></div>
+
+        <button class="main-button"
+            onclick="showScreen('heartMessageScreen')">
+            A Message From My Heart 💌
+        </button>
+
+    </section>
+
+
+    <!-- Message From My Heart Screen -->
+    <section id="heartMessageScreen" class="screen heart-message-screen">
+
+        <h1>A Message From My Heart 💗</h1>
+        <p class="heart-subtitle">
+            A little letter, written just for you...
+        </p>
+
+        <!-- Envelope -->
+        <div class="envelope-container" id="envelopeContainer">
+
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-back"></div>
+                <div class="envelope-paper"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart">💗</div>
+            </div>
+
+            <p class="envelope-instruction" id="envelopeInstruction">
+                Tap the envelope to open your letter 💌
+            </p>
+
+        </div>
+
+
+        <!-- Hidden Love Letter -->
+        <div class="love-letter" id="loveLetter">
+
+            <h2>My Dearest Nirmita, ❤️</h2>
+
+            <p>
+                First of all, Happy Birthday to the most special person in my life.
+                I honestly don't even know where to begin because there are so many
+                things I want to tell you, and sometimes I feel like no matter how
+                many words I use, they will never be enough to explain how much you
+                mean to me. But today, I want to take a little moment to put some
+                of those feelings into words.
+            </p>
+
+            <p>
+                You know, sometimes I sit and think about how beautiful it is to
+                have someone like you in my life. Someone whose presence can make
+                an ordinary day feel special, someone whose smile can make
+                everything feel a little better, and someone who can turn even
+                the smallest moments into memories worth keeping forever. I love
+                your little habits, your cute expressions, your random talks,
+                your silly moments and even those tiny things you probably don't
+                think anyone notices. To me, those little things are what make
+                you so incredibly special.
+            </p>
+
+            <p>
+                I want you to know that you never have to be perfect to be loved
+                or appreciated. You are already wonderful just the way you are.
+                On days when you feel tired, confused, upset or simply not at your
+                best, I hope you remember that you are still someone worth
+                celebrating. I hope you always find reasons to smile, dreams to
+                chase and little things that make your heart happy. And whenever
+                life gets difficult, I hope you never forget how strong and
+                amazing you are.
+            </p>
+
+            <p>
+                If I could wish for anything on your birthday, it would be to see
+                you achieve everything your heart dreams of. I wish you endless
+                happiness, good health, success, peaceful days and countless
+                reasons to smile. I hope this new chapter of your life brings you
+                beautiful opportunities, unforgettable experiences and moments
+                that make you genuinely happy. You deserve so many good things,
+                myy sweetheart, and I hope life gives you more than you have ever
+                wished for.
+            </p>
+
+            <p>
+                And lastly, thank you for being you. Thank you for all the smiles,
+                conversations, laughter, memories and little moments that mean
+                more to me than you might ever know. I hope we get to create
+                countless more memories together, celebrate more birthdays,
+                laugh at silly things and look back one day at all the beautiful
+                moments we have shared.
+            </p>
+
+            <p>
+                <strong>Happy Birthday once again, my favourite person.</strong>
+                Never stop being the wonderful, adorable and beautiful person
+                you are. This little letter may end here, but all the lovely
+                things I wish for you never will.
+            </p>
+
+            <h3>With all my love, ❤️</h3>
+            <p class="letter-ending">Always cheering for you. 💗</p>
+
+        </div>
+
+    </section>
+
+
     <script src="script.js"></script>
+
 </body>
 </html>
