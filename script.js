@@ -80,8 +80,10 @@ function popBalloon(number) {
     const balloon = document.getElementById("balloon" + number);
     const word = document.getElementById("word" + number);
 
-    if (balloon.classList.contains("popped") ||
-        balloon.classList.contains("popping")) {
+    if (
+        balloon.classList.contains("popped") ||
+        balloon.classList.contains("popping")
+    ) {
         return;
     }
 
@@ -129,8 +131,14 @@ function blowCandles() {
     setTimeout(() => {
         document.getElementById("wishMessage").style.display = "block";
     }, 1200);
+
+    // Open the separate Lily Bouquet screen
+    setTimeout(() => {
+        showScreen("lilyBouquetScreen");
+    }, 3500);
 }
-/* Floating roses and hearts on every screen */
+
+/* Floating Roses and Hearts on Every Screen */
 
 function createFloatingDecoration() {
     const decorations = ["🌹", "💗", "💕", "❤️", "🌹", "💖"];
@@ -153,3 +161,109 @@ function createFloatingDecoration() {
 }
 
 setInterval(createFloatingDecoration, 550);
+/* Sweet Memories Screen */
+
+const memories = [
+    { image: "photo1.jpg", caption: "You're my favourite person 💗" },
+    { image: "photo2.jpg", caption: "Every moment with you is special 🌸" },
+    { image: "photo3.jpg", caption: "Your smile makes everything better ❤️" },
+    { image: "photo4.jpg", caption: "My favourite view, always 💕" },
+    { image: "photo5.jpg", caption: "A little piece of happiness 🌷" },
+    { image: "photo6.jpg", caption: "You make ordinary days beautiful ✨" },
+    { image: "photo7.jpg", caption: "My favourite memories include you 💗" },
+    { image: "photo8.jpg", caption: "You're one of a kind 🌹" },
+    { image: "photo9.jpg", caption: "So many beautiful moments together 💞" },
+    { image: "photo10.jpg", caption: "And many more memories to come ❤️" }
+];
+
+let currentMemory = 0;
+
+function showMemoriesScreen() {
+    currentMemory = 0;
+    showScreen("memoriesScreen");
+    displayMemory();
+}
+
+function displayMemory() {
+    const memory = memories[currentMemory];
+
+    document.getElementById("memoryImage").src = memory.image;
+    document.getElementById("memoryCaption").textContent = memory.caption;
+
+    document.getElementById("memoryCounter").textContent =
+        (currentMemory + 1) + " / " + memories.length;
+
+    document.querySelectorAll(".memory-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentMemory);
+    });
+}
+
+function nextMemory() {
+    currentMemory = (currentMemory + 1) % memories.length;
+    displayMemory();
+}
+
+function previousMemory() {
+    currentMemory =
+        (currentMemory - 1 + memories.length) % memories.length;
+    displayMemory();
+}
+
+/* Create navigation dots */
+
+const memoryDots = document.getElementById("memoryDots");
+
+memories.forEach((memory, index) => {
+    const dot = document.createElement("div");
+    dot.className = "memory-dot";
+
+    if (index === 0) {
+        dot.classList.add("active");
+    }
+
+    memoryDots.appendChild(dot);
+});
+
+/* Swipe support */
+
+let touchStartX = 0;
+
+document.getElementById("memoriesScreen").addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+});
+
+document.getElementById("memoriesScreen").addEventListener("touchend", (event) => {
+    const touchEndX = event.changedTouches[0].screenX;
+    const difference = touchStartX - touchEndX;
+
+    if (Math.abs(difference) > 50) {
+        if (difference > 0) {
+            nextMemory();
+        } else {
+            previousMemory();
+        }
+    }
+});
+/* Open the Heart Letter */
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const instruction = document.getElementById("envelopeInstruction");
+    const letter = document.getElementById("loveLetter");
+
+    if (envelope.classList.contains("opened")) return;
+
+    envelope.classList.add("opened");
+    instruction.style.display = "none";
+
+    setTimeout(() => {
+        letter.classList.add("show");
+
+        setTimeout(() => {
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 200);
+
+    }, 900);
+}
